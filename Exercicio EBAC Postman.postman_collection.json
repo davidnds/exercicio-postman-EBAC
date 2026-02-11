@@ -1,0 +1,872 @@
+{
+  "info": {
+    "_postman_id": "c6db0092-c41b-45be-a2da-ccbf296a13a5",
+    "name": "Exercicio EBAC Postman",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "51837369",
+    "_collection_link": "https://go.postman.co/collection/51837369-c6db0092-c41b-45be-a2da-ccbf296a13a5?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Gestao de usuarios",
+      "item": [
+        {
+          "name": "Cenarios negativos",
+          "item": [
+            {
+              "name": "Edição de usuario",
+              "item": [
+                {
+                  "name": "Editar usuario sem passar nome",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "exec": [
+                          "pm.test(\"Status code é 400\", function () {\r",
+                          "    pm.response.to.have.status(400);\r",
+                          "});\r",
+                          "\r",
+                          "pm.test(\"Valida mensagem de erro em Nome\", function () {\r",
+                          "    pm.expect(pm.response.text()).to.include(\"nome não pode ficar em branco\");\r",
+                          "});"
+                        ],
+                        "type": "text/javascript",
+                        "packages": {},
+                        "requests": {}
+                      }
+                    }
+                  ],
+                  "request": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Authorization",
+                        "value": "{{token}}",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"nome\": \"\",\r\n    \"email\": \"{{$randomEmail}}\",\r\n    \"password\": \"nova.senha123\",\r\n    \"administrador\": \"false\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}usuarios/{{idUsuario}}",
+                      "host": [
+                        "{{baseUrl}}usuarios"
+                      ],
+                      "path": [
+                        "{{idUsuario}}"
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Editar usuario sem passar email",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "exec": [
+                          "pm.test(\"Status code é 400\", function () {\r",
+                          "    pm.response.to.have.status(400);\r",
+                          "});\r",
+                          "\r",
+                          "pm.test(\"Valida mensagem de erro em Email\", function () {\r",
+                          "    pm.expect(pm.response.text()).to.include(\"email não pode ficar em branco\");\r",
+                          "});"
+                        ],
+                        "type": "text/javascript",
+                        "packages": {},
+                        "requests": {}
+                      }
+                    }
+                  ],
+                  "request": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Authorization",
+                        "value": "{{token}}",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"nome\": \"{{$randomFullName}}\",\r\n    \"email\": \"\",\r\n    \"password\": \"nova.senha123\",\r\n    \"administrador\": \"false\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}usuarios/{{idUsuario}}",
+                      "host": [
+                        "{{baseUrl}}usuarios"
+                      ],
+                      "path": [
+                        "{{idUsuario}}"
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Editar usuario sem passar senha",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "exec": [
+                          "pm.test(\"Status code é 400\", function () {\r",
+                          "    pm.response.to.have.status(400);\r",
+                          "});\r",
+                          "\r",
+                          "pm.test(\"Valida mensagem de erro em Senha\", function () {\r",
+                          "    pm.expect(pm.response.text()).to.include(\"password não pode ficar em branco\");\r",
+                          "});"
+                        ],
+                        "type": "text/javascript",
+                        "packages": {},
+                        "requests": {}
+                      }
+                    }
+                  ],
+                  "request": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Authorization",
+                        "value": "{{token}}",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"nome\": \"{{$randomFullName}}\",\r\n    \"email\": \"{{$randomEmail}}\",\r\n    \"password\": \"\",\r\n    \"administrador\": \"false\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}usuarios/{{idUsuario}}",
+                      "host": [
+                        "{{baseUrl}}usuarios"
+                      ],
+                      "path": [
+                        "{{idUsuario}}"
+                      ]
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            },
+            {
+              "name": "Busca de usuario",
+              "item": [
+                {
+                  "name": "Busca de usuario por ID inexistente",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "exec": [
+                          "pm.test(\"Status code é 400\", function () {\r",
+                          "    pm.response.to.have.status(400);\r",
+                          "});\r",
+                          "\r",
+                          "pm.test(\"Confirma mensagem de erro\", function () {\r",
+                          "    pm.expect(pm.response.text()).to.include(\"Usuário não encontrado\");\r",
+                          "});"
+                        ],
+                        "type": "text/javascript",
+                        "packages": {},
+                        "requests": {}
+                      }
+                    }
+                  ],
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}usuarios/1234567898765321",
+                      "host": [
+                        "{{baseUrl}}usuarios"
+                      ],
+                      "path": [
+                        "1234567898765321"
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Busca de usuarios por ID errado",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "exec": [
+                          "pm.test(\"Status code é 400\", function () {\r",
+                          "    pm.response.to.have.status(400);\r",
+                          "});\r",
+                          "\r",
+                          "pm.test(\"Confirma mensagem de erro\", function () {\r",
+                          "    pm.expect(pm.response.text()).to.include(\"id deve ter exatamente 16 caracteres alfanuméricos\");\r",
+                          "});"
+                        ],
+                        "type": "text/javascript",
+                        "packages": {},
+                        "requests": {}
+                      }
+                    }
+                  ],
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}usuarios/1234",
+                      "host": [
+                        "{{baseUrl}}usuarios"
+                      ],
+                      "path": [
+                        "1234"
+                      ]
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            },
+            {
+              "name": "Cadastro de usuario",
+              "item": [
+                {
+                  "name": "Cadastro de usuario com email duplicado",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "exec": [
+                          "pm.test(\"Status code é 400\", function () {\r",
+                          "    pm.response.to.have.status(400);\r",
+                          "});\r",
+                          "\r",
+                          "pm.test(\"Valida mensagem de erro email.\", function () {\r",
+                          "    pm.expect(pm.response.text()).to.include(\"Este email já está sendo usado\");\r",
+                          "});"
+                        ],
+                        "type": "text/javascript",
+                        "packages": {},
+                        "requests": {}
+                      }
+                    }
+                  ],
+                  "request": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"nome\": \"Fulano da Silva\",\n  \"email\": \"fulano@qa.com.br\",\n  \"password\": \"teste123\",\n  \"administrador\": \"false\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}usuarios",
+                      "host": [
+                        "{{baseUrl}}usuarios"
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Cadastro de usuario sem senha",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "exec": [
+                          "pm.test(\"Status code é 400\", function () {\r",
+                          "    pm.response.to.have.status(400);\r",
+                          "});\r",
+                          "\r",
+                          "pm.test(\"Valida mensagem de erro senha\", function () {\r",
+                          "    pm.expect(pm.response.text()).to.include(\"password não pode ficar em branco\");\r",
+                          "});"
+                        ],
+                        "type": "text/javascript",
+                        "packages": {},
+                        "requests": {}
+                      }
+                    }
+                  ],
+                  "request": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"nome\": \"{{$randomFullName}}\",\n  \"email\": \"{{$randomEmail}}\",\n  \"password\": \"\",\n  \"administrador\": \"false\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}usuarios",
+                      "host": [
+                        "{{baseUrl}}usuarios"
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Cadastro de usuario sem email",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "exec": [
+                          "pm.test(\"Status code é 400\", function () {\r",
+                          "    pm.response.to.have.status(400);\r",
+                          "});\r",
+                          "\r",
+                          "pm.test(\"valida mensagem de erro sem email\", function () {\r",
+                          "    pm.expect(pm.response.text()).to.include(\"email não pode ficar em branco\");\r",
+                          "});"
+                        ],
+                        "type": "text/javascript",
+                        "packages": {},
+                        "requests": {}
+                      }
+                    }
+                  ],
+                  "request": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"nome\": \"{{$randomFullName}}\",\n  \"email\": \"\",\n  \"password\": \"teste123\",\n  \"administrador\": \"false\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}usuarios",
+                      "host": [
+                        "{{baseUrl}}usuarios"
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Cadastro de usuario sem nome",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "exec": [
+                          "pm.test(\"Status code é 400\", function () {\r",
+                          "    pm.response.to.have.status(400);\r",
+                          "});\r",
+                          "\r",
+                          "pm.test(\"valida mensagem de erro sem nome\", function () {\r",
+                          "    pm.expect(pm.response.text()).to.include(\"nome não pode ficar em branco\");\r",
+                          "});"
+                        ],
+                        "type": "text/javascript",
+                        "packages": {},
+                        "requests": {}
+                      }
+                    }
+                  ],
+                  "request": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"nome\": \"\",\n  \"email\": \"{{$randomEmail}}\",\n  \"password\": \"teste123\",\n  \"administrador\": \"false\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}usuarios",
+                      "host": [
+                        "{{baseUrl}}usuarios"
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Cadastro de usuario com email em formato errado",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "exec": [
+                          "pm.test(\"Status code é 400\", function () {\r",
+                          "    pm.response.to.have.status(400);\r",
+                          "});\r",
+                          "\r",
+                          "pm.test(\"Valida mensagem de erro email em formato errado\", function () {\r",
+                          "    pm.expect(pm.response.text()).to.include(\"email deve ser um email válido\");\r",
+                          "});"
+                        ],
+                        "type": "text/javascript",
+                        "packages": {},
+                        "requests": {}
+                      }
+                    }
+                  ],
+                  "request": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"nome\": \"{{$randomFullName}}\",\n  \"email\": \"email.errado#teste.com\",\n  \"password\": \"teste123\",\n  \"administrador\": \"false\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}usuarios",
+                      "host": [
+                        "{{baseUrl}}usuarios"
+                      ]
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            },
+            {
+              "name": "Excluir usuario nao cadastrado",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code é 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Valida mensagem de que nada foi excluido\", function () {\r",
+                      "    pm.expect(pm.response.text()).to.include(\"Nenhum registro excluído\");\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "{{token}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}usuarios/semid",
+                  "host": [
+                    "{{baseUrl}}usuarios"
+                  ],
+                  "path": [
+                    "semid"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Cadastrar usuarios padrao",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code é 201\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "const idUsuario = pm.response.json()._id;\r",
+                  "pm.environment.set(\"idUsuario\", idUsuario);\r",
+                  "\r",
+                  "pm.test(\"ID do usuário é gerado corretamente\", function () {\r",
+                  "    pm.expect(idUsuario).to.not.be.null;\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"{{$randomFullName}}\",\n  \"email\": \"{{$randomEmail}}\",\n  \"password\": \"teste123\",\n  \"administrador\": \"false\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}usuarios",
+              "host": [
+                "{{baseUrl}}usuarios"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cadastras usuarios admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"{{$randomFullName}}\",\n  \"email\": \"{{$randomEmail}}\",\n  \"password\": \"teste123\",\n  \"administrador\": \"true\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}usuarios",
+              "host": [
+                "{{baseUrl}}usuarios"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar usuarios por ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code é 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Confirma se tem nome de usuario\", function () {\r",
+                  "    pm.expect(pm.response.json().nome).to.not.be.null;\r",
+                  "    });\r",
+                  "\r",
+                  "const jsonData = pm.response.json();\r",
+                  "const idEsperado = pm.environment.get(\"idUsuario\"); \r",
+                  "\r",
+                  "pm.test(\"Confirma o ID do usuario\", function () {\r",
+                  "    pm.expect(jsonData._id).to.eql(idEsperado);\r",
+                  "    });"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}usuarios/{{idUsuario}}",
+              "host": [
+                "{{baseUrl}}usuarios"
+              ],
+              "path": [
+                "{{idUsuario}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Excluir usuario",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code é 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}usuarios/{{idUsuario}}",
+              "host": [
+                "{{baseUrl}}usuarios"
+              ],
+              "path": [
+                "{{idUsuario}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar usuarios cadastrados",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code é 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": ""
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}usuarios",
+              "host": [
+                "{{baseUrl}}usuarios"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Editar usuarios cadastrados",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code é 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"nome\": \"{{$randomFullName}}\",\r\n    \"email\": \"{{$randomEmail}}\",\r\n    \"password\": \"nova.senha123\",\r\n    \"administrador\": \"false\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}usuarios/{{idUsuario}}",
+              "host": [
+                "{{baseUrl}}usuarios"
+              ],
+              "path": [
+                "{{idUsuario}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Autenticação",
+      "item": [
+        {
+          "name": "Realizar Login com sucesso",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code é 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "const tokenGerado = pm.response.json().authorization;\r",
+                  "pm.environment.set(\"token\", tokenGerado);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"fulano@qa.com\",\n  \"password\": \"teste\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}login",
+              "host": [
+                "{{baseUrl}}login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
